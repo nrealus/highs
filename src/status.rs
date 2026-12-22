@@ -175,25 +175,24 @@ impl TryFrom<c_int> for HighsSolutionStatus {
 #[derive(Clone, Copy, Debug, PartialOrd, PartialEq, Ord, Eq)]
 pub enum HighsIisBoundStatus {
     /// The column or row is free
-    Free = kHighsIisBoundFree as isize,
+    Free = IIS_BOUND_STATUS_FREE as isize,
     /// The lower bound is part of the IIS
-    Lower = kHighsIisBoundLower as isize,
+    Lower = IIS_BOUND_STATUS_LOWER as isize,
     /// The upper bound is part of the IIS
-    Upper = kHighsIisBoundUpper as isize,
+    Upper = IIS_BOUND_STATUS_UPPER as isize,
     /// Both bounds are part of the IIS
-    Boxed = kHighsIisBoundBoxed as isize,
+    Boxed = IIS_BOUND_STATUS_BOXED as isize,
 }
 
 impl TryFrom<c_int> for HighsIisBoundStatus {
     type Error = InvalidStatus;
 
     fn try_from(value: c_int) -> Result<Self, Self::Error> {
-        #[allow(non_upper_case_globals)]
         match value {
-            kHighsIisBoundFree => Ok(Self::Free),
-            kHighsIisBoundLower => Ok(Self::Lower),
-            kHighsIisBoundUpper => Ok(Self::Upper),
-            kHighsIisBoundBoxed => Ok(Self::Boxed),
+            IIS_BOUND_STATUS_FREE => Ok(Self::Free),
+            IIS_BOUND_STATUS_LOWER => Ok(Self::Lower),
+            IIS_BOUND_STATUS_UPPER => Ok(Self::Upper),
+            IIS_BOUND_STATUS_BOXED => Ok(Self::Boxed),
             n => Err(InvalidStatus(n)),
         }
     }
